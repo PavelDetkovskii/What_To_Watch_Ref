@@ -1,11 +1,8 @@
-from flask import Flask
+# opinions_app.py
 
-app = Flask(__name__)
+from opinions_app import create_app
 
-
-@app.route('/')
-def index_view():
-    return 'Совсем скоро тут будет случайное мнение о фильме!'
+app = create_app()
 
 if __name__ == '__main__':
-    app.run()
+    app.run(debug=True)

@@ -5,10 +5,12 @@ from flask import Flask
 from opinions_app import create_app
 from opinions_app.models import db, Opinion
 
+
 @pytest.fixture
 def app():
     app = create_app()
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///:memory:'  # БД в памяти для тестов
+    # БД в памяти для тестов
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///:memory:'
     app.config['TESTING'] = True
 
     with app.app_context():
@@ -18,23 +20,29 @@ def app():
     with app.app_context():
         db.drop_all()  # Очищаем БД после тестов
 
+
 @pytest.fixture
 def client(app):
     return app.test_client()
+
 
 @pytest.fixture
 def db(app):
     with app.app_context():
         yield db
 
+
 def test_index_page_with_no_opinions(client):
     response = client.get('/')
     assert response.status_code == 200
-    assert b'Пока нет ни одного мнения' in response.data  # Проверяем, что показываем сообщение при пустой БД
+    # Проверяем, что показываем сообщение при пустой БД
+    assert b'Пока нет ни одного мнения' in response.data
+
 
 def test_add_opinion_form(client):
     response = client.get('/add')
     assert response.status_code == 200
+
 
 def test_create_opinion(client):
     data = {
@@ -46,10 +54,12 @@ def test_create_opinion(client):
     assert response.status_code == 200
     assert b'Тестовый фильм' in response.data
 
+
 def test_opinion_detail_page(client):
     # Сначала создаём мнение
     with client.application.test_request_context():
-        opinion = Opinion(title='Тест', text='Текст мнения', source='', timestamp=None)
+        opinion = Opinion(title='Тест', text='Текст мнения',
+                          source='', timestamp=None)
         db.session.add(opinion)
         db.session.commit()
         opinion_id = opinion.id

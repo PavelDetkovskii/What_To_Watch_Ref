@@ -1,10 +1,9 @@
 # opinions_app/__init__.py
-
 from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from settings import Config
-from .cli_commands import init_cli
+
 
 db = SQLAlchemy()
 migrate = Migrate()
@@ -22,14 +21,12 @@ def create_app():
     from .views import bp as main_bp
     app.register_blueprint(main_bp)
 
-    init_cli(app)
+    # УБРАЛИ: init_cli(app) — теперь команда регистрируется через декоратор в cli_commands.py
 
     # Обработчики ошибок
     @app.errorhandler(500)
     def internal_error(error):
         db.session.rollback()
-        # Если файла 500.html нет, Flask сам покажет стандартную ошибку.
-        # Но лучше, чтобы файл был в templates/
         try:
             return render_template('500.html'), 500
         except Exception:
@@ -44,4 +41,5 @@ def create_app():
 
     return app
 
+# Эта строка ОБЯЗАТЕЛЬНА для тестов
 app = create_app()

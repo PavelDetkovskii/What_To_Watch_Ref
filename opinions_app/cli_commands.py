@@ -2,7 +2,7 @@ import click
 from flask.cli import with_appcontext
 
 
-@click.command('load-opinions')
+@click.command('load_opinions')
 @with_appcontext
 def load_opinions():
     """Загружает мнения из CSV-файла в базу данных."""

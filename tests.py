@@ -36,7 +36,7 @@ def test_index_page_with_no_opinions(client):
     response = client.get('/')
     assert response.status_code == 200
     # Проверяем, что показываем сообщение при пустой БД
-    assert b'Пока нет ни одного мнения' in response.data
+    assert 'Пока нет ни одного мнения' in response.data
 
 
 def test_add_opinion_form(client):

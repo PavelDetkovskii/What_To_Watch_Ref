@@ -1,6 +1,6 @@
 # opinions_app/views.py
 
-from flask import Blueprint, render_template, redirect, url_for, abort
+from flask import Blueprint, render_template, redirect, url_for
 from random import randrange
 from .models import Opinion
 from .forms import OpinionForm

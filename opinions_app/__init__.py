@@ -4,6 +4,7 @@ from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from settings import Config
+from .cli_commands import init_cli
 
 db = SQLAlchemy()
 migrate = Migrate()
@@ -20,6 +21,8 @@ def create_app():
     # Регистрируем Blueprint с роутами
     from .views import bp as main_bp
     app.register_blueprint(main_bp)
+
+    init_cli(app)
 
     # Обработчики ошибок
     @app.errorhandler(500)
@@ -40,3 +43,5 @@ def create_app():
             return "Not Found", 404
 
     return app
+
+app = create_app()

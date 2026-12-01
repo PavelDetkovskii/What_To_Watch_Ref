@@ -3,7 +3,7 @@ from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from settings import Config
-
+from .cli_commands import register_cli_commands
 
 db = SQLAlchemy()
 migrate = Migrate()
@@ -13,17 +13,15 @@ def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
 
-    # Инициализируем расширения
     db.init_app(app)
     migrate.init_app(app, db)
 
-    # Регистрируем Blueprint с роутами
     from .views import bp as main_bp
     app.register_blueprint(main_bp)
 
-    from .cli_commands import load_opinions
+    # Регистрируем CLI команды, передавая текущий экземпляр app
+    register_cli_commands(app)
 
-    # Обработчики ошибок
     @app.errorhandler(500)
     def internal_error(error):
         db.session.rollback()
@@ -41,5 +39,5 @@ def create_app():
 
     return app
 
-# Эта строка ОБЯЗАТЕЛЬНА для тестов
+
 app = create_app()

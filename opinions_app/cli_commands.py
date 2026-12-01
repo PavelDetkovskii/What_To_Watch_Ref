@@ -1,6 +1,7 @@
 # opinions_app/cli_commands.py
 from opinions_app import app  # ← важно: импортируем app из __init__.py
 
+
 @app.cli.command()  # ← это делает функцию CLI-командой
 def load_opinions():
     """Загружает мнения из CSV-файла в базу данных."""

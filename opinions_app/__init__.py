@@ -21,7 +21,7 @@ def create_app():
     from .views import bp as main_bp
     app.register_blueprint(main_bp)
 
-    # УБРАЛИ: init_cli(app) — теперь команда регистрируется через декоратор в cli_commands.py
+    from .cli_commands import load_opinions
 
     # Обработчики ошибок
     @app.errorhandler(500)

@@ -40,3 +40,5 @@ def create_app():
             return "Not Found", 404
 
     return app
+
+app = create_app()
